@@ -1,0 +1,8 @@
+interface:
+  display_name: "Copy To Visual Master"
+  short_description: "Turn copy into design-ready visual master prompts"
+  brand_color: "#102B6F"
+  default_prompt: "Use $copy-to-visual-master to turn this copy into a visual master brief and image-generation prompt."
+
+policy:
+  allow_implicit_invocation: true
