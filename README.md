@@ -1,154 +1,169 @@
 # Copy To Visual Master
 
-Turn long copy, proposals, product descriptions, or marketing briefs into a design-ready visual master brief and image-generation prompt.
+把长文案、方案文档、产品介绍、营销简报，转成适合生成视觉母版的设计简报和图片生成提示词。
 
-This Codex skill is built around one practical lesson:
+这个 Codex Skill 沉淀的是一个很实用的经验：
 
-> Do not ask an image model to design directly from raw copy. First translate the copy into visual structure.
+> 不要直接把长文案丢给图片模型做设计。  
+> 先把文案翻译成视觉结构，再生成视觉母版。
 
-## What It Does
+## 它能做什么
 
-Given text-heavy material, this skill helps Codex produce:
+输入一段偏长、偏业务、偏方案型的文案后，这个 Skill 会帮助 Codex 输出：
 
-- copy analysis
-- design information structure
-- recommended visual format
-- layout script
-- visual language
-- image-generation prompt
-- visual master self-check list
+- 文案解析
+- 设计信息结构表
+- 推荐视觉载体
+- 版面剧本
+- 视觉语言
+- 图片生成提示词
+- 视觉母版自检清单
 
-It works for:
+适用场景包括：
 
-- tri-fold brochures
-- one-page flyers
-- product one-pagers
-- pitch or sales slides
-- posters and exhibition boards
-- landing pages
-- long infographics
+- 三折页
+- 单页宣传页
+- 产品介绍页
+- 销售 / 汇报 PPT 单页
+- 海报
+- 展板
+- 官网落地页
+- 长图信息图
 
-## What It Does Not Do
+## 它不做什么
 
-This skill does **not** generate final production files such as:
+这个 Skill 不负责最终生产文件，例如：
 
 - PSD
-- Figma files
-- OCR manifests
-- print-ready PDF
-- editable layout reconstruction
+- Figma 文件
+- OCR 识别结果
+- 印刷 PDF
+- 可编辑图层重建
 
-The intended boundary is:
-
-```text
-copy -> visual narrative -> layout script -> image prompt -> approved visual master
-```
-
-Final print production should happen in a downstream toolchain, such as no-text base generation, upscaling, OCR/layout recognition, and design software recomposition.
-
-## Why This Workflow
-
-Directly prompting an image model with a full document often produces visuals that are attractive but content-poor, generic, or structurally wrong.
-
-This skill forces a better sequence:
+它的边界是：
 
 ```text
-copy analysis
--> design narrative
--> information hierarchy
--> layout script
--> visual language
--> image-generation prompt
+文案 -> 视觉叙事 -> 版面剧本 -> 图片生成提示词 -> 视觉母版
 ```
 
-The result is a visual master that is more faithful to the source material and easier to turn into a production file later.
+最终印刷级制作建议交给后续工具链，例如：生成无字底图、高清放大、专业 OCR / 版面识别、设计软件重组、人工校对、导出印刷 PDF。
 
-## Installation
+## 为什么需要这个流程
 
-Copy the `copy-to-visual-master` folder into your Codex skills directory:
+直接让图片模型根据整篇文案生成设计图，常见问题是：
+
+- 图看起来还行，但和文案关系不大
+- 内容结构不清楚
+- 只是泛泛的科技风、商务风
+- 关键数字、报价、案例容易丢失或乱编
+- 图形元素好看但不服务表达
+- 后期很难转成可编辑和可印刷的文件
+
+这个 Skill 强制先走一遍：
+
+```text
+文案解析
+-> 设计叙事
+-> 信息层级
+-> 版面剧本
+-> 视觉语言
+-> 图片生成提示词
+```
+
+这样生成出来的视觉母版会更贴近原文，也更容易进入后续制作流程。
+
+## 安装方式
+
+把 `copy-to-visual-master` 文件夹复制到你的 Codex skills 目录：
 
 ```text
 ~/.codex/skills/copy-to-visual-master
 ```
 
-On Windows, that is usually:
+Windows 通常是：
 
 ```text
-C:\Users\<you>\.codex\skills\copy-to-visual-master
+C:\Users\<你的用户名>\.codex\skills\copy-to-visual-master
 ```
 
-Then restart Codex or reload skills.
+然后重启 Codex，或者重新加载 Skills。
 
-## Usage
+## 使用方式
 
-Invoke the skill explicitly:
+可以显式调用：
 
 ```text
-Use $copy-to-visual-master to turn this copy into a visual master brief and image-generation prompt.
+Use $copy-to-visual-master 帮我把下面这段文案转成视觉母版简报和图片生成提示词。
 
-[paste your copy here]
+【粘贴文案】
 ```
 
-Or ask naturally:
+也可以自然表达：
 
 ```text
-Help me turn this product proposal into a visual master for a brochure.
-```
-
-```text
-Analyze this marketing copy and generate a prompt for a high-quality one-page visual design.
+帮我把这份产品方案转成三折页视觉母版提示词。
 ```
 
 ```text
-Convert this solution document into a tri-fold brochure visual master prompt.
+分析这段营销文案，生成一张高级单页宣传图的视觉母版提示词。
 ```
-
-## Recommended Output Flow
-
-Ask Codex to output the following:
-
-1. Copy analysis
-2. Design information structure
-3. Recommended format
-4. Layout script
-5. Visual language
-6. Image-generation prompt
-7. Self-check list
-
-For example:
 
 ```text
-Use $copy-to-visual-master.
-
-Please process the following copy and output:
-1. copy analysis
-2. design information structure
-3. recommended visual format
-4. layout script
-5. visual language
-6. image-generation prompt
-7. self-check list
-
-[paste copy]
+把这个解决方案文档转成适合图片生成的版面剧本。
 ```
 
-## Suggested Production Pipeline
+## 推荐输出流程
 
-After you have an approved visual master:
+建议让 Codex 依次输出：
+
+1. 文案解析
+2. 设计信息结构表
+3. 推荐视觉载体
+4. 版面剧本
+5. 视觉语言
+6. 图片生成提示词
+7. 视觉母版自检清单
+
+示例：
 
 ```text
-visual master
--> generate no-text visual base
--> upscale master and no-text base
--> extract text positions with professional OCR/layout recognition
--> recompose no-text base + editable text
--> proofread
--> export print PDF
+Use $copy-to-visual-master。
+
+请处理下面的文案，并依次输出：
+1. 文案解析
+2. 设计信息结构表
+3. 推荐视觉载体
+4. 版面剧本
+5. 视觉语言
+6. 可直接用于图片生成的视觉母版提示词
+7. 母版生成后的自检清单
+
+注意：
+- 不要把文案简单摘要成普通文章。
+- 重点是把文案翻译成视觉结构。
+- 报价、数字、案例不能编造。
+- 三折页不是默认项，除非内容适合或我明确指定。
+
+【粘贴文案】
 ```
 
-Codex is most useful in the early thinking stage: understanding the copy, structuring the narrative, and generating the right visual brief.
+## 推荐后续制作流程
 
-## Repository Structure
+当视觉母版确认后，可以进入后续生产流程：
+
+```text
+视觉母版
+-> 生成无字视觉底图
+-> 高清放大母版和无字底图
+-> 用专业 OCR / 版面识别提取文字位置和样式
+-> 无字底图 + 可编辑文字重新组装
+-> 人工校对
+-> 导出印刷 PDF
+```
+
+Codex 最适合做前半段：理解文案、组织叙事、规划版式、生成高质量视觉母版提示词。
+
+## 目录结构
 
 ```text
 copy-to-visual-master/
@@ -159,6 +174,34 @@ copy-to-visual-master/
     └── prompt-templates.md
 ```
 
+## 适合什么样的文案
+
+特别适合：
+
+- ToB 产品介绍
+- 政企解决方案
+- AI / 安全 / 数据 / 云 / 工业 / 金融类方案
+- 招商宣传
+- 活动方案
+- 品牌介绍
+- 销售材料
+- 汇报材料
+
+不太适合：
+
+- 已经非常成熟、只需要轻微排版的短文案
+- 纯创意海报口号
+- 完全没有业务信息支撑的空泛需求
+
+## 核心原则
+
+这个 Skill 的核心不是“三折页设计”，而是：
+
+> 把文案翻译成视觉结构。
+
+只要这一步做好，后面无论是三折页、单页、PPT、官网页面、海报还是展板，都可以成立。
+
 ## License
 
-No license has been specified yet. Add one before accepting external contributions.
+暂未指定开源协议。  
+如果你希望别人可以自由使用、修改和分发，建议后续补充 MIT License。
